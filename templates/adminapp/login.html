@@ -1,0 +1,42 @@
+{% extends 'navbar/adminnavbar.html' %}
+
+{% block body %}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Log In</h2>
+        </div>
+
+        <div class="card-body">
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label>Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Log In</button>
+                    <a class="btn btn-secondary" href="{% url 'employer_signup' %}">Create Account</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
